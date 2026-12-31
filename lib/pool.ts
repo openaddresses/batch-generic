@@ -59,6 +59,14 @@ export default class Pool<TSchema extends GenericSchema = Record<string, never>>
             ssl: config.ssl
         });
 
+        // DrizzleORM JSON columns stringify their own values, without this postgres.js
+        // stringifies a second time and the column is stored as a JSON string
+        for (const oid of [114, 3802]) {
+            client.options.serializers[oid] = (value: unknown) => {
+                return typeof value === 'string' ? value : JSON.stringify(value);
+            };
+        }
+
         let schema: RelationalSchemaConfig<TablesRelationalConfig> | undefined;
         if (config.schema) {
             const tablesConfig = extractTablesRelationalConfig(

@@ -45,8 +45,8 @@ export class PgJsonb<T extends ColumnBaseConfig<'json', 'PgJsonb'>> extends PgCo
         return 'jsonb';
     }
 
-    mapToDriverValue(value: T['data']): T['data'] {
-        return value;
+    mapToDriverValue(value: T['data']): string {
+        return JSON.stringify(value);
     }
 
     mapFromDriverValue(value: T['data'] | string): T['data'] {

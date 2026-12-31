@@ -10,6 +10,10 @@
 
 ## Version History
 
+### v25.1.1
+
+- :bug: `json` & `jsonb` columns written through a `Pool` were encoded twice and stored as a JSON string instead of an object or array - reads through DrizzleORM hid this but raw SQL such as `col->>'key'` returned `NULL`. Existing rows are not rewritten, repair them with `col = (col #>> '{}')::JSON` where `json_typeof(col) = 'string'`
+
 ### v25.1.0
 
 - :arrow_up: Update Core Deps

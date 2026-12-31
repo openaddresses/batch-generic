@@ -50,9 +50,8 @@ test('JSONB - column type', () => {
     assert.strictEqual(pgschema.Profile.config.getSQLType(), 'jsonb');
 });
 
-test('JSONB - mapToDriverValue passthrough', () => {
-    const value = { key: 'value' };
-    assert.strictEqual(pgschema.Profile.config.mapToDriverValue(value), value);
+test('JSONB - mapToDriverValue', () => {
+    assert.strictEqual(pgschema.Profile.config.mapToDriverValue({ key: 'value' }), '{"key":"value"}');
 });
 
 test('JSONB - mapFromDriverValue', () => {

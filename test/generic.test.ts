@@ -92,6 +92,23 @@ test('JSON Commit - update as object', async () => {
     assert.deepStrictEqual(user.meta, { test: false }, 'updated json should be returned as an object');
     assert.strictEqual(typeof user.meta, 'object', 'updated json must be an object, not a string');
 
+    await ProfileModel.commit('json-test-user', {
+        config: { key: 'stored', value: 'text' }
+    });
+
+    const stored = await pool.execute(sql`
+        SELECT
+            json_typeof(meta) AS meta,
+            jsonb_typeof(config) AS config,
+            config->>'value' AS value
+        FROM
+            profile
+        WHERE
+            username = 'json-test-user'
+    `);
+
+    assert.deepStrictEqual([...stored], [{ meta: 'object', config: 'object', value: 'text' }], 'json must be stored as an object, not an encoded string');
+
     pool.end();
 });
 
